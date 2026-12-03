@@ -22,6 +22,7 @@ import androidx.core.content.ContextCompat
 
 class MainActivity : Activity() {
     private lateinit var web: WebView
+    private var demoMode = false
     private var uploadCallback: ValueCallback<Array<Uri>>? = null
     private var webPermission: PermissionRequest? = null
     private var pendingResources: Array<String> = emptyArray()
@@ -52,7 +53,10 @@ class MainActivity : Activity() {
                 android.util.Log.e("NexusWeb", "Load error ${error.errorCode}: ${error.description} at ${request.url}")
                 if (request.isForMainFrame) {
                     runOnUiThread {
-                        Toast.makeText(this@MainActivity, "NEXUS could not load. Check emulator internet, then tap Reload.", Toast.LENGTH_LONG).show()
+                        if (!demoMode) {
+                            loadOfflinePreview("messages")
+                            Toast.makeText(this@MainActivity, "Live site is unreachable. Opened the offline UI preview.", Toast.LENGTH_LONG).show()
+                        }
                     }
                 }
             }
@@ -60,7 +64,10 @@ class MainActivity : Activity() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val uri = request.url
                 val host = uri.host?.lowercase()
-                if (uri.scheme == "https" && host in allowedHosts) return false
+                if (uri.scheme == "https" && host in allowedHosts) {
+                    if (host == LIVE_HOST) demoMode = false
+                    return false
+                }
                 if (uri.scheme == "mailto" || uri.scheme == "tel" || uri.scheme == "https") {
                     runCatching { startActivity(Intent(Intent.ACTION_VIEW, uri)) }
                     return true
@@ -101,15 +108,27 @@ class MainActivity : Activity() {
                 }
             }
         }
-        findViewById<ImageButton>(R.id.messagesButton).setOnClickListener { web.loadUrl("$BASE_URL/messaging") }
-        findViewById<ImageButton>(R.id.friendsButton).setOnClickListener { web.loadUrl("$BASE_URL/friends") }
+        findViewById<ImageButton>(R.id.messagesButton).setOnClickListener {
+            if (demoMode) web.evaluateJavascript("window.nexusDemo && window.nexusDemo.show('messages')", null)
+            else web.loadUrl("$BASE_URL/messaging")
+        }
+        findViewById<ImageButton>(R.id.friendsButton).setOnClickListener {
+            if (demoMode) web.evaluateJavascript("window.nexusDemo && window.nexusDemo.show('friends')", null)
+            else web.loadUrl("$BASE_URL/friends")
+        }
         findViewById<ImageButton>(R.id.menuButton).setOnClickListener { showMenu(it as ImageButton) }
-        if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) web.loadUrl(BASE_URL)
+        // Start with an immediately usable local screen; users can connect to the live site
+        // from the preview when emulator DNS/internet is working.
+        loadOfflinePreview("messages")
     }
 
     private fun showMenu(anchor: ImageButton) {
         PopupMenu(this, anchor).apply {
-            menu.add("Reload page").setOnMenuItemClickListener { web.reload(); true }
+            menu.add(if (demoMode) "Connect to live NEXUS" else "Reload page").setOnMenuItemClickListener {
+                demoMode = false
+                web.loadUrl(BASE_URL)
+                true
+            }
             menu.add("Clear temporary cache").setOnMenuItemClickListener {
                 web.clearCache(true)
                 web.reload()
@@ -122,6 +141,14 @@ class MainActivity : Activity() {
             }
             show()
         }
+    }
+
+    private fun loadOfflinePreview(section: String) {
+        if (demoMode) return
+        demoMode = true
+        val page = assets.open("offline_preview.html").bufferedReader().use { it.readText() }
+        web.loadDataWithBaseURL("https://nexus.local/", page, "text/html", "UTF-8", null)
+        web.post { web.evaluateJavascript("window.nexusDemo && window.nexusDemo.show('$section')", null) }
     }
 
     @Deprecated("Activity result API retained for broad Android compatibility")
@@ -149,13 +176,14 @@ class MainActivity : Activity() {
         }
     }
 
-    override fun onSaveInstanceState(outState: Bundle) { web.saveState(outState); super.onSaveInstanceState(outState) }
+    override fun onSaveInstanceState(outState: Bundle) { super.onSaveInstanceState(outState) }
     @Deprecated("Use system back dispatcher")
     override fun onBackPressed() { if (web.canGoBack()) web.goBack() else super.onBackPressed() }
     override fun onDestroy() { uploadCallback?.onReceiveValue(null); web.destroy(); super.onDestroy() }
 
     companion object {
         private const val BASE_URL = "https://nexus-iisert.pages.dev"
+        private const val LIVE_HOST = "nexus-iisert.pages.dev"
         private const val FILE_PICKER = 17
         private const val MEDIA_PERMISSION = 18
         private val allowedHosts = setOf("nexus-iisert.pages.dev", "nexus-backend.kuhan200973.workers.dev")

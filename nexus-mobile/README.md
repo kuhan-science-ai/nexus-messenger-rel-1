@@ -1,8 +1,10 @@
 # NEXUS Mobile
 
-This is a small Android client for the existing NEXUS web app. It loads the mobile responsive NEXUS site at `https://nexus-iisert.pages.dev` and uses its existing Firebase sign-in, messaging, friend requests, calls, and backend. The backend health endpoint was checked during setup; no second backend or copied website bundle is needed.
+This is an Android client for the existing NEXUS web app. It tries the mobile responsive NEXUS site at `https://nexus-iisert.pages.dev` and uses its existing Firebase sign-in, messaging, friend requests, calls, and backend when reachable.
 
 The native shell adds Messages/Friends shortcuts, Android media permission handling for voice/video calls, file selection, safe HTTPS navigation, and a temporary WebView cache clear. Clearing temporary cache keeps cookies and local site storage, so it should keep the current sign-in. The app includes only two simple icons derived from the website's `MessagesSquare` and `Users` icons. It does not bundle the website's other artwork or assets.
+
+If the hosted site cannot load, the app opens an **Offline Preview** automatically. That preview has interactive sample screens for messages, friend requests, calls/video controls, circles, and cache management. Preview actions are simulated and do not contact the backend or represent real accounts. Use **Try live site** or the app menu's **Connect to live NEXUS** once the emulator has working DNS/internet to switch to real sign-in and backend features.
 
 ## Build and run
 
