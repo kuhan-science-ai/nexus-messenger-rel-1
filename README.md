@@ -2,30 +2,29 @@
 
 NEXUS Messenger is an independent Android messaging application project. This repository contains editable Android Studio source and build configuration.
 
-## Build and run in an Android emulator on Windows
+## Open the source in Android Studio
 
 1. Install Android Studio, Git for Windows, JDK 21, Android SDK Platform 37, and Android Build Tools 36.0.0.
-2. In Android Studio's SDK Manager, install an Android emulator system image and create a phone virtual device.
-3. Clone this repository and open its folder in Android Studio:
+2. Clone the repository:
 
    ```powershell
    git clone https://github.com/kuhan-science-ai/nexus-messenger-rel-1.git
-   cd nexus-messenger-rel-1
    ```
 
-4. Set Android Studio's Gradle JDK to JDK 21 and let Gradle sync finish.
-5. Start your virtual device, then build the debug app from PowerShell using Git Bash:
+3. In Android Studio choose **Open**, select the cloned `nexus-messenger-rel-1` folder, and allow Gradle sync to finish. If asked, set the Gradle JDK to JDK 21.
+4. To attempt a debug build from PowerShell using Git Bash:
 
    ```powershell
+   cd nexus-messenger-rel-1
    & 'C:\Program Files\Git\bin\bash.exe' scripts/build.sh :app:assembleDebug
    ```
 
-6. In Android Studio choose **Run > Run 'app'** to install and open the app in the running emulator. The APK is also written to `app/build/outputs/apk/debug/app-debug.apk`.
+This is a source-only snapshot. Files excluded from the public source copy include recovered Discord resources, assets, native libraries, Firebase configuration, and signing keys. As a result, Gradle sync may work while Android compilation still reports missing resources or native components. Those files were deliberately left out; this repository does not currently promise a buildable APK. Do not copy those excluded files into a public release. Replace missing pieces with assets and libraries that you have permission to distribute, then build again.
 
-The debug build includes a local UI preview route on the welcome screen for exploring the signed-out app shell. Account and server-backed actions need a configured backend.
+If the build succeeds after those replacements, create and start an Android virtual device in **Tools > Device Manager**, select the `app` run configuration, and click **Run**. The debug build has a local UI preview route on the welcome screen for exploring the signed-out app shell. Account and server-backed actions need a configured backend.
 
 ## Licensing and included files
 
-This repository contains source code and build configuration under the terms in [LICENSE](LICENSE), plus third-party components with their own license notices. Recovered Discord assets, native libraries, Firebase configuration, signing keys, and the identified recovered resource files are excluded from this GitHub snapshot. Review all component licenses and obtain the rights you need before distributing an app build; this source-only filtering is not a legal clearance.
+This repository contains source code and build configuration under the terms in [LICENSE](LICENSE), plus third-party components with their own license notices. See the component-specific notices before reusing or redistributing them. Source filtering reduces the chance of including files outside the project's public source policy, but it is not legal clearance.
 
 NEXUS Messenger is an independent project and is not affiliated with or endorsed by Discord Inc.
