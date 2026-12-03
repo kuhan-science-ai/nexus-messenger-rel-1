@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:background="@color/nexus_bg" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp" android:background="@color/nexus_header" android:layout_width="match_parent" android:layout_height="56dp">
+        <ImageButton android:id="@+id/messagesButton" android:contentDescription="Messages" android:src="@drawable/ic_nexus_messages" android:background="?android:attr/selectableItemBackgroundBorderless" android:padding="10dp" android:layout_width="48dp" android:layout_height="48dp" />
+        <ImageButton android:id="@+id/friendsButton" android:contentDescription="Friends" android:src="@drawable/ic_nexus_friends" android:background="?android:attr/selectableItemBackgroundBorderless" android:padding="10dp" android:layout_width="48dp" android:layout_height="48dp" />
+        <TextView android:text="NEXUS" android:textColor="@color/nexus_text" android:textStyle="bold" android:textSize="18sp" android:layout_marginStart="8dp" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" />
+        <ImageButton android:id="@+id/menuButton" android:contentDescription="Menu" android:src="@android:drawable/ic_menu_more" android:tint="@color/nexus_text" android:background="?android:attr/selectableItemBackgroundBorderless" android:padding="10dp" android:layout_width="48dp" android:layout_height="48dp" />
+    </LinearLayout>
+    <WebView android:id="@+id/webView" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+</LinearLayout>

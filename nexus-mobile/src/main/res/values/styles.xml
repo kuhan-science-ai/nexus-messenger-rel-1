@@ -1,0 +1,13 @@
+<resources>
+    <color name="nexus_bg">#14141B</color>
+    <color name="nexus_header">#1C1B25</color>
+    <color name="nexus_accent">#B89AFF</color>
+    <color name="nexus_text">#F4F1FA</color>
+    <style name="NexusMobileTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/nexus_accent</item>
+        <item name="android:navigationBarColor">@color/nexus_bg</item>
+        <item name="android:statusBarColor">@color/nexus_header</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

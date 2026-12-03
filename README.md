@@ -31,3 +31,8 @@ This repository contains source code and build configuration under the terms in 
 
 NEXUS Messenger is an independent project and is not affiliated with or endorsed by Discord Inc.
 
+
+## NEXUS mobile client
+
+For the independently buildable mobile client that uses the existing NEXUS web app and backend, see [nexus-mobile/README.md](nexus-mobile/README.md). Build it with :nexus-mobile:assembleDebug. The original :app module remains a source-only upstream project with some intentionally excluded resources.
+
