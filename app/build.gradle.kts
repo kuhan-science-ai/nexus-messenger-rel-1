@@ -89,7 +89,8 @@ android {
 
     buildTypes {
         debug {
-            signingConfig = signingConfigs.getByName("manticord")
+            // Use Gradle's machine-local debug key; do not require the excluded project keystore.
+            signingConfig = signingConfigs.getByName("debug")
         }
         release {
             lint {
@@ -305,5 +306,6 @@ dependencies {
     baselineProfile(project(":baselineprofile"))
     //debugImplementation(libs.leakcanary)
 }
+
 
 
